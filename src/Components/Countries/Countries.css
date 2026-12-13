@@ -18,6 +18,7 @@
 .countries-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  align-items: start;
   gap: 20px;
   padding: 0 20px 20px;
 }

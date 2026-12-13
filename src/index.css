@@ -54,6 +54,14 @@ body {
   margin: 0;
 }
 
+.loading-container {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
 #root {
   width: 1126px;
   max-width: 100%;

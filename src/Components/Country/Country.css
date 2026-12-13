@@ -1,9 +1,6 @@
 .country-card {
-  display: flex;
-  align-items: center;
-  gap: 20px;
+  position: relative;
   width: 100%;
-  min-height: 104px;
   margin: 0;
   padding: 16px;
   border: 1px solid var(--border);
@@ -12,6 +9,40 @@
   box-shadow: var(--shadow);
   text-align: left;
   box-sizing: border-box;
+  transition:
+    filter 180ms ease,
+    opacity 180ms ease,
+    border-color 180ms ease;
+}
+
+.country-card--focused {
+  z-index: 2;
+  border-color: var(--accent);
+}
+
+.country-card--blurred {
+  filter: blur(2px);
+  opacity: 0.45;
+}
+
+.country-card__toggle {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  min-height: 76px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.country-card__toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .country-card__flag {
@@ -23,10 +54,91 @@
 }
 
 .country-card__details {
+  flex: 1;
   min-width: 0;
 }
 
 .country-card__name {
+  display: block;
   margin: 0 0 8px;
   overflow-wrap: anywhere;
+  font-family: var(--heading);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  color: var(--text-h);
+}
+
+@media (max-width: 1024px) {
+  .country-card__name {
+    font-size: 20px;
+  }
+}
+
+.country-card__arrow {
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  margin: 0 4px 5px 12px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.country-card__arrow.is-expanded {
+  margin-bottom: -5px;
+  transform: rotate(225deg);
+}
+
+.country-card__extra-details {
+  position: absolute;
+  top: calc(100% - 1px);
+  right: 0;
+  left: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid var(--accent);
+  border-radius: 0 0 12px 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.country-card__extra-details dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.country-card__detail {
+  min-width: 0;
+}
+
+.country-card__detail dt {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.country-card__detail dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .country-card__toggle {
+    gap: 12px;
+  }
+
+  .country-card__flag {
+    flex-basis: 80px;
+    width: 80px;
+    height: 56px;
+  }
+
+  .country-card__extra-details dl {
+    grid-template-columns: 1fr;
+  }
 }

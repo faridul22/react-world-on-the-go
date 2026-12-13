@@ -6,6 +6,7 @@ const Countries = ({ countriesPromise }) => {
   const countries = use(countriesPromise);
 
   const [search, setSearch] = useState("");
+  const [focusedCountryCode, setFocusedCountryCode] = useState(null);
 
   const normalizedSearch = search.trim().toLowerCase();
 
@@ -20,6 +21,20 @@ const Countries = ({ countriesPromise }) => {
       capitals.some((capital) => capital.includes(normalizedSearch))
     );
   });
+  const hasFocusedCountry = filteredCountries.some(
+    (country) => country.cca3.cca3 === focusedCountryCode,
+  );
+
+  const toggleCountryFocus = (countryCode, isBlurred) => {
+    if (isBlurred) {
+      setFocusedCountryCode(null);
+      return;
+    }
+
+    setFocusedCountryCode((currentCode) =>
+      currentCode === countryCode ? null : countryCode,
+    );
+  };
 
   return (
     <div>
@@ -30,12 +45,30 @@ const Countries = ({ countriesPromise }) => {
         aria-label="Search countries by name or capital"
         placeholder="Search by country or capital"
         value={search}
-        onChange={(event) => setSearch(event.target.value)}
+        onChange={(event) => {
+          setSearch(event.target.value);
+          setFocusedCountryCode(null);
+        }}
       />
       {filteredCountries.length > 0 ? (
-        <div className="countries-grid">
+        <div
+          className="countries-grid"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setFocusedCountryCode(null);
+            }
+          }}
+        >
           {filteredCountries.map((country) => (
-            <Country key={country.cca3.cca3} country={country} />
+            <Country
+              key={country.cca3.cca3}
+              country={country}
+              isFocused={country.cca3.cca3 === focusedCountryCode}
+              isBlurred={
+                hasFocusedCountry && country.cca3.cca3 !== focusedCountryCode
+              }
+              onFocus={toggleCountryFocus}
+            />
           ))}
         </div>
       ) : (
