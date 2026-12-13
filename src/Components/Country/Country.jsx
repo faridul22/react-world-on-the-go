@@ -1,40 +1,11 @@
 import { useId } from "react";
+import CountryDetails from "../CountryDetails/CountryDetails";
 import "./Country.css";
 
 const Country = ({ country, isFocused, isBlurred, onFocus }) => {
   const detailsId = useId();
-  const {
-    name,
-    flags,
-    capital,
-    region,
-    population,
-    area,
-    continents,
-    languages,
-    currencies,
-    cca3,
-  } = country;
+  const { name, flags, capital, cca3 } = country;
   const countryCode = cca3.cca3;
-
-  const details = [
-    ["Official name", name.official],
-    ["Region", region?.region],
-    ["Population", population?.population?.toLocaleString()],
-    [
-      "Area",
-      area?.area != null ? `${area.area.toLocaleString()} km²` : undefined,
-    ],
-    ["Continents", continents?.continents?.join(", ")],
-    ["Languages", Object.values(languages?.languages ?? {}).join(", ")],
-    [
-      "Currencies",
-      Object.values(currencies?.currencies ?? {})
-        .map(({ name: currencyName }) => currencyName)
-        .join(", "),
-    ],
-    ["Country code", cca3?.cca3],
-  ];
 
   return (
     <article
@@ -63,20 +34,11 @@ const Country = ({ country, isFocused, isBlurred, onFocus }) => {
           aria-hidden="true"
         />
       </button>
-      <div
-        className="country-card__extra-details"
+      <CountryDetails
+        country={country}
         id={detailsId}
-        hidden={!isFocused}
-      >
-        <dl>
-          {details.map(([label, value]) => (
-            <div className="country-card__detail" key={label}>
-              <dt>{label}</dt>
-              <dd>{value || "Unavailable"}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+        isOpen={isFocused}
+      />
     </article>
   );
 };

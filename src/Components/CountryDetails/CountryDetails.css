@@ -1,0 +1,40 @@
+.country-card__extra-details {
+  position: absolute;
+  top: calc(100% - 1px);
+  right: 0;
+  left: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid var(--accent);
+  border-radius: 0 0 12px 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.country-card__extra-details dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.country-card__detail {
+  min-width: 0;
+}
+
+.country-card__detail dt {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.country-card__detail dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .country-card__extra-details dl {
+    grid-template-columns: 1fr;
+  }
+}
