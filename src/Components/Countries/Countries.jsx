@@ -3,6 +3,15 @@ import Country from "../Country/Country";
 import "./Countries.css";
 
 const Countries = ({ countriesPromise }) => {
+  const [visitedCountries, setVisitedCountries] = useState([]);
+
+  const handleVisitedCountries = (country) => {
+    if (visitedCountries.includes(country)) {
+      return;
+    } else {
+      setVisitedCountries([...visitedCountries, country]);
+    }
+  };
   const countries = use(countriesPromise);
 
   const [search, setSearch] = useState("");
@@ -39,6 +48,12 @@ const Countries = ({ countriesPromise }) => {
   return (
     <div>
       <h1>Available Countries: {countries.length}</h1>
+      <h3>Total Visited Country: {visitedCountries.length}</h3>
+      <ol className="visited-countries-list">
+        {visitedCountries.map((country) => (
+          <li key={country.cca3.cca3}>{country.name.common}</li>
+        ))}
+      </ol>
       <input
         className="countries-search"
         type="search"
@@ -63,6 +78,7 @@ const Countries = ({ countriesPromise }) => {
             <Country
               key={country.cca3.cca3}
               country={country}
+              handleVisitedCountries={handleVisitedCountries}
               isFocused={country.cca3.cca3 === focusedCountryCode}
               isBlurred={
                 hasFocusedCountry && country.cca3.cca3 !== focusedCountryCode

@@ -1,22 +1,37 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import CountryDetails from "../CountryDetails/CountryDetails";
 import "./Country.css";
 
-const Country = ({ country, isFocused, isBlurred, onFocus }) => {
+const Country = ({
+  country,
+  isFocused,
+  isBlurred,
+  onFocus,
+  handleVisitedCountries,
+}) => {
+  const [visited, setVisited] = useState(false);
   const detailsId = useId();
   const { name, flags, capital, cca3 } = country;
   const countryCode = cca3.cca3;
 
+  const handleVisited = (country) => {
+    setVisited(true);
+    handleVisitedCountries(country);
+  };
+
   return (
     <article
-      className={`country-card${isFocused ? " country-card--focused" : ""}${isBlurred ? " country-card--blurred" : ""}`}
+      className={`country-card${isFocused ? " country-card--focused" : ""}${isBlurred ? " country-card--blurred" : ""} ${visited && "visited"}`}
     >
       <button
         className="country-card__toggle"
         type="button"
         aria-expanded={isFocused}
         aria-controls={detailsId}
-        onClick={() => onFocus(countryCode, isBlurred)}
+        onClick={() => {
+          handleVisited(country);
+          onFocus(countryCode, isBlurred);
+        }}
       >
         <img
           className="country-card__flag"
@@ -34,11 +49,7 @@ const Country = ({ country, isFocused, isBlurred, onFocus }) => {
           aria-hidden="true"
         />
       </button>
-      <CountryDetails
-        country={country}
-        id={detailsId}
-        isOpen={isFocused}
-      />
+      <CountryDetails country={country} id={detailsId} isOpen={isFocused} />
     </article>
   );
 };

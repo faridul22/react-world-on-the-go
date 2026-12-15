@@ -15,6 +15,14 @@
   padding: 24px 20px;
 }
 
+.visited-countries-list {
+  width: fit-content;
+  margin: 0 auto;
+  padding-inline-start: 2rem;
+  list-style: decimal;
+  text-align: left;
+}
+
 .countries-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
